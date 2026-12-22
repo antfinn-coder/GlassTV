@@ -1,0 +1,2 @@
+-keep class com.glasstv.launcher.** { *; }
+-dontwarn com.glasstv.launcher.**
