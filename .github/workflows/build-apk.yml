@@ -1,0 +1,66 @@
+name: Build Glass TV APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34 & Build-Tools
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Release APK
+        working-directory: launcher
+        run: gradle assembleRelease
+
+      - name: Sign Release APK
+        run: |
+          BUILD_TOOLS="$ANDROID_HOME/build-tools/34.0.0"
+          UNSIGNED_APK="launcher/app/build/outputs/apk/release/app-release-unsigned.apk"
+          ALIGNED_APK="GlassTV-aligned.apk"
+          SIGNED_APK="GlassTV-signed.apk"
+
+          keytool -genkeypair -v \
+            -keystore glasstv-release.keystore \
+            -alias glasstv \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass glasstv123 -keypass glasstv123 \
+            -dname "CN=GlassTV, OU=Community, O=GlassTV, L=ID, S=ID, C=ID"
+
+          "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED_APK" "$ALIGNED_APK"
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks glasstv-release.keystore \
+            --ks-pass pass:glasstv123 \
+            --key-pass pass:glasstv123 \
+            --out "$SIGNED_APK" \
+            "$ALIGNED_APK"
+
+      - name: Upload Signed GlassTV APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlassTV-signed-apk
+          path: GlassTV-signed.apk
+          retention-days: 30
