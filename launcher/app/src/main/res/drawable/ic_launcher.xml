@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Latar belakang Obsidian Gelap -->
+    <path
+        android:fillColor="#0B1221"
+        android:pathData="M0,0 H108 V108 H0 Z" />
+
+    <!-- Cahaya Ambient Biru Sian di Belakang Layar -->
+    <path
+        android:fillColor="#2638BDF8"
+        android:pathData="M54,14 A36,36 0 1,0 54,86 A36,36 0 1,0 54,14 Z" />
+
+    <!-- Bingkai Layar TV Frosted Glass -->
+    <path
+        android:fillColor="#28FFFFFF"
+        android:pathData="M29,28 H79 A7,7 0 0 1 86,35 V63 A7,7 0 0 1 79,70 H29 A7,7 0 0 1 22,63 V35 A7,7 0 0 1 29,28 Z"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="2.4" />
+
+    <!-- Kilau Pantulan Kaca Diagonal -->
+    <path
+        android:fillColor="#18FFFFFF"
+        android:pathData="M25,33 L52,33 L36,65 L25,65 Z" />
+
+    <!-- Simbol Play Bercahaya di Tengah TV -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M48,40 L65,49 L48,58 Z"
+        android:strokeColor="#E0F2FE"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.2" />
+
+    <!-- Penyangga Kaki TV Minimalis -->
+    <path
+        android:fillColor="#99E2E8F0"
+        android:pathData="M51,70 H57 V77 H51 Z" />
+    <path
+        android:fillColor="#CCE2E8F0"
+        android:pathData="M39,77 H69 A2,2 0 0 1 69,81 H39 A2,2 0 0 1 39,77 Z" />
+
+</vector>
