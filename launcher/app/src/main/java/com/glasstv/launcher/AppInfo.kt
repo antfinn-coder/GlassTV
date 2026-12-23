@@ -1,5 +1,6 @@
 package com.glasstv.launcher
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -32,8 +33,11 @@ object AppRepository {
                 continue
             }
             val label = ri.loadLabel(pm)?.toString()?.trim().takeUnless { it.isNullOrEmpty() } ?: pkg
+            val component = ComponentName(pkg, ri.activityInfo.name)
             val drawable = try {
-                pm.getApplicationBanner(pkg) ?: ri.loadBanner(pm) ?: ri.loadIcon(pm)
+                pm.getApplicationBanner(pkg)
+                    ?: pm.getActivityBanner(component)
+                    ?: ri.loadIcon(pm)
             } catch (_: Exception) {
                 ri.loadIcon(pm)
             }
