@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="oled_black">#050608</color>
+    <color name="glass_surface">#26FFFFFF</color>
+    <color name="glass_surface_focused">#42FFFFFF</color>
+    <color name="glass_border">#4DFFFFFF</color>
+    <color name="glass_border_active">#CCFFFFFF</color>
+    <color name="text_primary">#F8FAFC</color>
+    <color name="text_secondary">#B8C4D4</color>
+    <color name="default_glow">#38BDF8</color>
+</resources>
