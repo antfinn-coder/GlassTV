@@ -1,19 +1,69 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item>
-        <shape android:shape="rectangle">
-            <gradient
-                android:angle="135"
-                android:endColor="#0F172A"
-                android:startColor="#1E293B" />
-            <corners android:radius="16dp" />
-        </shape>
-    </item>
-    <item android:bottom="24dp" android:left="48dp" android:right="48dp" android:top="24dp">
-        <shape android:shape="rectangle">
-            <solid android:color="#28FFFFFF" />
-            <stroke android:width="1.5dp" android:color="#77FFFFFF" />
-            <corners android:radius="20dp" />
-        </shape>
-    </item>
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Latar Belakang Banner OLED -->
+    <path
+        android:fillColor="#090F1D"
+        android:pathData="M0,0 H320 V180 H0 Z" />
+
+    <!-- Cahaya Ambient di Belakang Ikon TV -->
+    <path
+        android:fillColor="#2438BDF8"
+        android:pathData="M96,32 A58,58 0 1,0 96,148 A58,58 0 1,0 96,32 Z" />
+
+    <!-- Bingkai Layar TV Kaca Buram -->
+    <path
+        android:fillColor="#26FFFFFF"
+        android:pathData="M61,56 H131 A9,9 0 0 1 140,65 V105 A9,9 0 0 1 131,114 H61 A9,9 0 0 1 52,105 V65 A9,9 0 0 1 61,56 Z"
+        android:strokeColor="#CCFFFFFF"
+        android:strokeWidth="2.5" />
+
+    <!-- Pantulan Kaca Diagonal -->
+    <path
+        android:fillColor="#16FFFFFF"
+        android:pathData="M56,60 L92,60 L72,110 L56,110 Z" />
+
+    <!-- Tombol Play Sian -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M88,73 L111,85 L88,97 Z"
+        android:strokeColor="#E0F2FE"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.5" />
+
+    <!-- Penyangga TV -->
+    <path
+        android:fillColor="#99E2E8F0"
+        android:pathData="M92,114 H100 V123 H92 Z" />
+    <path
+        android:fillColor="#CCE2E8F0"
+        android:pathData="M76,123 H116 A2.5,2.5 0 0 1 116,128 H76 A2.5,2.5 0 0 1 76,123 Z" />
+
+    <!-- Tipografi Vektor "GLASS" -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M178,76 A8,8 0 1 0 178,88 V83 H172 M184,72 V92 H195 M200,92 L207,72 L214,92 M202.5,86 H211.5 M231,75 C229,72 220,72 220,77 C220,82 231,82 231,87 C231,92 221,92 219,89 M248,75 C246,72 237,72 237,77 C237,82 248,82 248,87 C248,92 238,92 236,89"
+        android:strokeColor="#F8FAFC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="3.2" />
+
+    <!-- Lencana Kaca "TV" -->
+    <path
+        android:fillColor="#3338BDF8"
+        android:pathData="M173,100 H205 A9,9 0 0 1 205,118 H173 A9,9 0 0 1 173,100 Z"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="1.5" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M176,104 H186 M181,104 V114 M191,104 L196,114 L201,104"
+        android:strokeColor="#E0F2FE"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.4" />
+
+</vector>
