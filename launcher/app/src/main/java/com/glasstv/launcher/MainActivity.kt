@@ -3,8 +3,12 @@ package com.glasstv.launcher
 import android.animation.ValueAnimator
 import android.app.ActivityManager
 import android.app.AlertDialog
+import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ActivityInfo
+import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -63,6 +67,20 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        val forceTvMode = intent.getBooleanExtra("FORCE_TV_MODE", false)
+        val isHomeIntent = intent.hasCategory(Intent.CATEGORY_HOME)
+        val uiModeManager = getSystemService(Context.UI_MODE_SERVICE) as? UiModeManager
+        val isTvDevice = uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION ||
+            packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
+
+        if (!forceTvMode && !isHomeIntent && !isTvDevice) {
+            startActivity(Intent(this, CompanionActivity::class.java))
+            finish()
+            return
+        }
+
+        requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
@@ -72,6 +90,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (!::binding.isInitialized) return
         resetIdleTimer()
         reloadLauncher()
         handler.removeCallbacks(tickerRunnable)
@@ -85,7 +104,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onUserInteraction() {
         super.onUserInteraction()
-        resetIdleTimer()
+        if (::binding.isInitialized) resetIdleTimer()
     }
 
     private fun resetIdleTimer() {
@@ -374,6 +393,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (!::binding.isInitialized) return super.dispatchKeyEvent(event)
         resetIdleTimer()
         if (event.action == KeyEvent.ACTION_DOWN) {
             if (event.keyCode == KeyEvent.KEYCODE_DPAD_DOWN && !isGridExpanded) {
