@@ -48,13 +48,14 @@ class AdbClient(private val context: Context) {
     fun executeShellCommands(
         host: String,
         commands: List<String>,
+        port: Int = 5555,
         onProgress: ((String) -> Unit)? = null
     ): List<Pair<String, String>> {
         val keyPair = getOrCreateKeyPair()
         val results = mutableListOf<Pair<String, String>>()
 
         Socket().use { socket ->
-            socket.connect(InetSocketAddress(host, 5555), 8000)
+            socket.connect(InetSocketAddress(host, port), 8000)
             socket.soTimeout = 35000
 
             val input = DataInputStream(socket.getInputStream())
@@ -73,7 +74,7 @@ class AdbClient(private val context: Context) {
                         sendPacket(output, CMD_AUTH, AUTH_TYPE_SIGNATURE, 0, sig)
                         sentPublicKey = true
                     } else {
-                        onProgress?.invoke("Waiting for 'Allow USB debugging' on TV...")
+                        onProgress?.invoke("Tap 'Allow USB debugging' on your TV screen...")
                         val pubBytes = encodeAdbPublicKey(keyPair.public as RSAPublicKey, "glasstv@phone")
                         sendPacket(output, CMD_AUTH, AUTH_TYPE_RSAPUBLICKEY, 0, pubBytes)
                     }
@@ -148,8 +149,8 @@ class AdbClient(private val context: Context) {
         val arg0 = buf.int
         val arg1 = buf.int
         val length = buf.int
-        buf.int // crc
-        buf.int // magic
+        buf.int
+        buf.int
 
         val data = if (length > 0) {
             ByteArray(length).also { input.readFully(it) }
