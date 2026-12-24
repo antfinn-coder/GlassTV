@@ -2,15 +2,15 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0D0C12"
+    android:background="#070B12"
     android:orientation="vertical">
 
     <!-- Top Header -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="64dp"
-        android:paddingStart="18dp"
-        android:paddingEnd="18dp">
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -19,6 +19,18 @@
             android:layout_centerVertical="true"
             android:gravity="center_vertical"
             android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/btnWizardBack"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_marginEnd="8dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:padding="6dp"
+                android:src="@drawable/ic_back_arrow"
+                android:visibility="gone" />
 
             <ImageView
                 android:layout_width="34dp"
@@ -38,7 +50,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="TV"
-                android:textColor="#F43F5E"
+                android:textColor="#38BDF8"
                 android:textSize="20sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -49,7 +61,7 @@
             android:layout_height="36dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:background="@drawable/bg_pill_dark"
+            android:background="@drawable/bg_glacier_card"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -64,9 +76,11 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#1E1C29" />
+        android:background="#152236" />
 
+    <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
     <ScrollView
+        android:id="@+id/homeScrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:clipToPadding="false"
@@ -77,11 +91,11 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Hero Card: No more TV ads -->
+            <!-- Glacier Hero Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero_card"
+                android:background="@drawable/bg_glacier_hero"
                 android:orientation="vertical"
                 android:padding="22dp">
 
@@ -96,9 +110,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="16dp"
                     android:lineSpacingExtra="2dp"
-                    android:text="No more\nTV ads"
-                    android:textColor="#FFFFFF"
-                    android:textSize="30sp"
+                    android:text="Crystal-clear TV,\nzero ads"
+                    android:textColor="#F8FAFC"
+                    android:textSize="28sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -107,7 +121,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:lineSpacingExtra="4dp"
-                    android:text="Connect to the TV over Wi-Fi, switch off the maker's ads and junk apps, then give it a clean Home. Want it back? Press Restore."
+                    android:text="Scan your Wi-Fi or enter your TV IP to switch off factory ads and bloatware, then lock in Glass TV as your clean Home."
                     android:textColor="#CBD5E1"
                     android:textSize="14sp" />
 
@@ -116,7 +130,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="52dp"
                     android:layout_marginTop="20dp"
-                    android:background="@drawable/bg_cta_gradient"
+                    android:background="@drawable/bg_glacier_cta"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -133,18 +147,18 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="8dp"
                         android:text="Clean a TV"
-                        android:textColor="#FFFFFF"
+                        android:textColor="#041318"
                         android:textSize="16sp"
                         android:textStyle="bold" />
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Warning Card: Developer Mode + 7-Step Guide -->
+            <!-- Frost Setup Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:background="@drawable/bg_warning_card"
+                android:background="@drawable/bg_frost_info"
                 android:orientation="vertical"
                 android:padding="20dp">
 
@@ -157,7 +171,7 @@
                     <ImageView
                         android:layout_width="22dp"
                         android:layout_height="22dp"
-                        android:src="@drawable/ic_warning_amber" />
+                        android:src="@drawable/ic_radar_scan" />
 
                     <TextView
                         android:id="@+id/txtWarnTitle"
@@ -165,7 +179,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="10dp"
                         android:layout_weight="1"
-                        android:text="First: turn on developer mode on the TV"
+                        android:text="First: enable USB debugging on TV"
                         android:textColor="#F8FAFC"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -177,22 +191,22 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:lineSpacingExtra="3dp"
-                    android:text="The app can't reach the TV without this. One time, about a minute: Settings → About → press Build 7 times → turn on USB debugging."
+                    android:text="Required once (~1 minute): Settings → About → press Build 7 times → turn on USB debugging."
                     android:textColor="#CBD5E1"
                     android:textSize="13sp" />
 
                 <TextView
                     android:id="@+id/btnPictureGuide"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="46dp"
                     android:layout_marginTop="16dp"
-                    android:background="@drawable/bg_amber_button"
+                    android:background="@drawable/bg_frost_button"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
-                    android:text="📖  Picture guide (7 steps)"
-                    android:textColor="#0F172A"
-                    android:textSize="15sp"
+                    android:text="📖  Setup guide (7 steps)"
+                    android:textColor="#38BDF8"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -200,12 +214,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Android TV / Google TV only. Samsung (Tizen) and LG (webOS) are not supported."
-                    android:textColor="#94A3B8"
+                    android:text="For Android TV &amp; Google TV only. Samsung (Tizen) and LG (webOS) are not supported."
+                    android:textColor="#7FA1C4"
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Section: Cleaned TVs -->
+            <!-- Cleaned TVs Section -->
             <TextView
                 android:id="@+id/txtCleanedTvsHeader"
                 android:layout_width="wrap_content"
@@ -221,7 +235,7 @@
                 android:id="@+id/txtNoCleanedTvs"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_tv_item_card"
+                android:background="@drawable/bg_glacier_card"
                 android:gravity="center"
                 android:padding="20dp"
                 android:text="No cleaned TVs yet. Tap 'Clean a TV' above to start."
@@ -234,13 +248,13 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <!-- Extra Tools Card -->
+            <!-- Suite Tools -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:layout_marginBottom="28dp"
-                android:background="@drawable/bg_tv_item_card"
+                android:background="@drawable/bg_glacier_card"
                 android:orientation="vertical"
                 android:padding="18dp">
 
@@ -248,7 +262,7 @@
                     android:id="@+id/txtToolsTitle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Glass TV Suite &amp; Tools"
+                    android:text="Glass TV Suite &amp; Diagnostics"
                     android:textColor="#F8FAFC"
                     android:textSize="15sp"
                     android:textStyle="bold" />
@@ -258,7 +272,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="44dp"
                     android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_pill_dark"
+                    android:background="@drawable/bg_glacier_input"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -272,7 +286,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="44dp"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_pill_dark"
+                    android:background="@drawable/bg_glacier_input"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
@@ -285,4 +299,184 @@
         </LinearLayout>
     </ScrollView>
 
-</LinearLayout>
+    <!-- ==================== VIEW 2: 4-STEP WIZARD ==================== -->
+    <LinearLayout
+        android:id="@+id/wizardContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <!-- 4-Step Progress Bar: Connect -> Choose -> Clean -> Home -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="18dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/barStep1"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:background="#06B6D4" />
+
+                <TextView
+                    android:id="@+id/lblStep1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Connect"
+                    android:textColor="#F8FAFC"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/barStep2"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:background="#1E2E47" />
+
+                <TextView
+                    android:id="@+id/lblStep2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Choose"
+                    android:textColor="#64748B"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/barStep3"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:background="#1E2E47" />
+
+                <TextView
+                    android:id="@+id/lblStep3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Clean"
+                    android:textColor="#64748B"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <View
+                    android:id="@+id/barStep4"
+                    android:layout_width="match_parent"
+                    android:layout_height="3dp"
+                    android:background="#1E2E47" />
+
+                <TextView
+                    android:id="@+id/lblStep4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Home"
+                    android:textColor="#64748B"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- STEP 1: CONNECT (Find the TV + Scan the network + Enter IP manually) -->
+        <ScrollView
+            android:id="@+id/stepConnectScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:padding="18dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:orientation="vertical">
+
+                <!-- USB Debugging Reminder Banner -->
+                <LinearLayout
+                    android:id="@+id/cardUsbBanner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_frost_info"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:src="@drawable/ic_radar_scan" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginEnd="8dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/txtBannerTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Is USB debugging on?"
+                            android:textColor="#F8FAFC"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/txtBannerDesc"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Without it the app can't connect. Tap for the 7-step guide."
+                            android:textColor="#93C5FD"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="→"
+                        android:textColor="#38BDF8"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Radar Circle Graphic -->
+                <FrameLayout
+                    android:id="@+i
