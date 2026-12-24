@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="@drawable/bg_tv_item_card"
+    android:background="@drawable/bg_glacier_card"
     android:gravity="center_vertical"
     android:orientation="horizontal"
     android:padding="16dp">
@@ -11,7 +11,7 @@
     <FrameLayout
         android:layout_width="44dp"
         android:layout_height="44dp"
-        android:background="@drawable/bg_pill_dark">
+        android:background="@drawable/bg_glacier_input">
 
         <ImageView
             android:layout_width="22dp"
@@ -32,7 +32,7 @@
             android:id="@+id/txtTvModel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Google X96Q"
+            android:text="Google TV"
             android:textColor="#F8FAFC"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -42,7 +42,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="3dp"
-            android:text="192.168.0.184 · 24/12/2026 02:27"
+            android:text="192.168.0.184 · 24/12/2026 09:40"
             android:textColor="#94A3B8"
             android:textSize="12sp" />
 
@@ -51,8 +51,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="23 disabled · Clean Home"
-            android:textColor="#64748B"
+            android:text="14 disabled · Clean Home"
+            android:textColor="#38BDF8"
             android:textSize="12sp" />
     </LinearLayout>
 
@@ -79,7 +79,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:text="Restore"
-            android:textColor="#A78BFA"
+            android:textColor="#38BDF8"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
