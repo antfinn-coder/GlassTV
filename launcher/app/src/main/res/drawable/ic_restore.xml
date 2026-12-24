@@ -7,7 +7,7 @@
     <path
         android:fillColor="#00000000"
         android:pathData="M3,12 A9,9 0 1 0 6,5.3 L3,8 M3,3 V8 H8 M12,7 V12 L15,14"
-        android:strokeColor="#A78BFA"
+        android:strokeColor="#38BDF8"
         android:strokeLineCap="round"
         android:strokeLineJoin="round"
         android:strokeWidth="2" />
