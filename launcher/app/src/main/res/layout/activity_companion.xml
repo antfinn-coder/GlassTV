@@ -5,7 +5,6 @@
     android:background="#070B12"
     android:orientation="vertical">
 
-    <!-- Top Header -->
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="64dp"
@@ -78,7 +77,6 @@
         android:layout_height="1dp"
         android:background="#152236" />
 
-    <!-- ==================== VIEW 1: HOME DASHBOARD ==================== -->
     <ScrollView
         android:id="@+id/homeScrollView"
         android:layout_width="match_parent"
@@ -91,7 +89,6 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <!-- Glacier Hero Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -153,7 +150,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Frost Setup Card -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -218,8 +214,7 @@
                     android:textColor="#7FA1C4"
                     android:textSize="12sp" />
             </LinearLayout>
-
-            <!-- Cleaned TVs Section -->
+            
             <TextView
                 android:id="@+id/txtCleanedTvsHeader"
                 android:layout_width="wrap_content"
@@ -248,12 +243,10 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <!-- Suite Tools -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:layout_marginBottom="28dp"
                 android:background="@drawable/bg_glacier_card"
                 android:orientation="vertical"
                 android:padding="18dp">
@@ -296,10 +289,30 @@
                     android:textStyle="bold" />
             </LinearLayout>
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:layout_marginBottom="26dp"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="32dp"
+                    android:background="@drawable/bg_glacier_card"
+                    android:gravity="center"
+                    android:letterSpacing="0.04"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:text="Glass TV • Created by antfinn-coder"
+                    android:textColor="#7FA1C4"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
 
-    <!-- ==================== VIEW 2: 4-STEP WIZARD ==================== -->
     <LinearLayout
         android:id="@+id/wizardContainer"
         android:layout_width="match_parent"
@@ -307,7 +320,6 @@
         android:orientation="vertical"
         android:visibility="gone">
 
-        <!-- 4-Step Progress Bar: Connect -> Choose -> Clean -> Home -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -317,100 +329,27 @@
             android:paddingEnd="18dp"
             android:paddingBottom="8dp">
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <View
-                    android:id="@+id/barStep1"
-                    android:layout_width="match_parent"
-                    android:layout_height="3dp"
-                    android:background="#06B6D4" />
-
-                <TextView
-                    android:id="@+id/lblStep1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Connect"
-                    android:textColor="#F8FAFC"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:orientation="vertical">
+                <View android:id="@+id/barStep1" android:layout_width="match_parent" android:layout_height="3dp" android:background="#06B6D4" />
+                <TextView android:id="@+id/lblStep1" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Connect" android:textColor="#F8FAFC" android:textSize="12sp" android:textStyle="bold" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <View
-                    android:id="@+id/barStep2"
-                    android:layout_width="match_parent"
-                    android:layout_height="3dp"
-                    android:background="#1E2E47" />
-
-                <TextView
-                    android:id="@+id/lblStep2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Choose"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:orientation="vertical">
+                <View android:id="@+id/barStep2" android:layout_width="match_parent" android:layout_height="3dp" android:background="#1E2E47" />
+                <TextView android:id="@+id/lblStep2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Choose" android:textColor="#64748B" android:textSize="12sp" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <View
-                    android:id="@+id/barStep3"
-                    android:layout_width="match_parent"
-                    android:layout_height="3dp"
-                    android:background="#1E2E47" />
-
-                <TextView
-                    android:id="@+id/lblStep3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Clean"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="6dp" android:layout_weight="1" android:orientation="vertical">
+                <View android:id="@+id/barStep3" android:layout_width="match_parent" android:layout_height="3dp" android:background="#1E2E47" />
+                <TextView android:id="@+id/lblStep3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Clean" android:textColor="#64748B" android:textSize="12sp" />
             </LinearLayout>
 
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <View
-                    android:id="@+id/barStep4"
-                    android:layout_width="match_parent"
-                    android:layout_height="3dp"
-                    android:background="#1E2E47" />
-
-                <TextView
-                    android:id="@+id/lblStep4"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="Home"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <View android:id="@+id/barStep4" android:layout_width="match_parent" android:layout_height="3dp" android:background="#1E2E47" />
+                <TextView android:id="@+id/lblStep4" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Home" android:textColor="#64748B" android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- STEP 1: CONNECT (Find the TV + Scan the network + Enter IP manually) -->
         <ScrollView
             android:id="@+id/stepConnectScroll"
             android:layout_width="match_parent"
@@ -424,7 +363,6 @@
                 android:gravity="center_horizontal"
                 android:orientation="vertical">
 
-                <!-- USB Debugging Reminder Banner -->
                 <LinearLayout
                     android:id="@+id/cardUsbBanner"
                     android:layout_width="match_parent"
@@ -436,47 +374,89 @@
                     android:orientation="horizontal"
                     android:padding="16dp">
 
-                    <ImageView
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:src="@drawable/ic_radar_scan" />
+                    <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_radar_scan" />
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/txtBannerTitle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Is USB debugging on?"
-                            android:textColor="#F8FAFC"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/txtBannerDesc"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="Without it the app can't connect. Tap for the 7-step guide."
-                            android:textColor="#93C5FD"
-                            android:textSize="12sp" />
+                    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="8dp" android:layout_weight="1" android:orientation="vertical">
+                        <TextView android:id="@+id/txtBannerTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Is USB debugging on?" android:textColor="#F8FAFC" android:textSize="15sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/txtBannerDesc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Without it the app can't connect. Tap for the 7-step guide." android:textColor="#93C5FD" android:textSize="12sp" />
                     </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="→"
-                        android:textColor="#38BDF8"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="→" android:textColor="#38BDF8" android:textSize="20sp" android:textStyle="bold" />
                 </LinearLayout>
 
-                <!-- Radar Circle Graphic -->
-                <FrameLayout
-                    android:id="@+i
+                <FrameLayout android:id="@+id/radarOuterRing" android:layout_width="172dp" android:layout_height="172dp" android:layout_marginTop="22dp" android:background="@drawable/bg_radar_ring">
+                    <FrameLayout android:id="@+id/radarInnerRing" android:layout_width="122dp" android:layout_height="122dp" android:layout_gravity="center" android:background="@drawable/bg_radar_ring">
+                        <FrameLayout android:id="@+id/radarCenterBadge" android:layout_width="68dp" android:layout_height="68dp" android:layout_gravity="center" android:background="@drawable/bg_glacier_cta">
+                            <ImageView android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="center" android:src="@drawable/ic_tv_outline" />
+                        </FrameLayout>
+                    </FrameLayout>
+                </FrameLayout>
+
+                <TextView android:id="@+id/txtFindTvTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Find the TV" android:textColor="#F8FAFC" android:textSize="24sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtFindTvSubtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:text="Phone and TV on the same Wi-Fi, USB debugging on." android:textColor="#94A3B8" android:textSize="13sp" />
+
+                <LinearLayout android:id="@+id/btnScanNetwork" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="18dp" android:background="@drawable/bg_glacier_card" android:clickable="true" android:focusable="true" android:gravity="center" android:orientation="horizontal">
+                    <ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/ic_radar_scan" />
+                    <TextView android:id="@+id/txtScanNetwork" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="Scan the network" android:textColor="#F8FAFC" android:textSize="15sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView android:id="@+id/txtScanStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:gravity="center" android:textColor="#38BDF8" android:textSize="12sp" android:visibility="gone" />
+                <LinearLayout android:id="@+id/discoveredTvsContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_marginBottom="28dp" android:background="@drawable/bg_glacier_card" android:orientation="vertical" android:padding="18dp">
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌨️" android:textSize="16sp" />
+                        <TextView android:id="@+id/txtManualIpHeader" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:layout_weight="1" android:text="Enter IP manually" android:textColor="#F8FAFC" android:textSize="15sp" android:textStyle="bold" />
+                    </LinearLayout>
+
+                    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="horizontal">
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="10dp" android:layout_weight="2" android:orientation="vertical">
+                            <TextView android:id="@+id/lblTvIp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="TV IP" android:textColor="#94A3B8" android:textSize="11sp" />
+                            <EditText android:id="@+id/inputTvIp" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_glacier_input" android:hint="192.168.0.184" android:inputType="phone" android:paddingStart="14dp" android:paddingEnd="14dp" android:singleLine="true" android:textColor="#F8FAFC" android:textColorHint="#475569" android:textSize="15sp" />
+                        </LinearLayout>
+
+                        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                            <TextView android:id="@+id/lblTvPort" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="4dp" android:text="Port" android:textColor="#94A3B8" android:textSize="11sp" />
+                            <EditText android:id="@+id/inputTvPort" android:layout_width="match_parent" android:layout_height="48dp" android:background="@drawable/bg_glacier_input" android:hint="5555" android:inputType="number" android:paddingStart="14dp" android:paddingEnd="14dp" android:singleLine="true" android:text="5555" android:textColor="#F8FAFC" android:textColorHint="#475569" android:textSize="15sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView android:id="@+id/btnConnectTv" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="16dp" android:background="@drawable/bg_glacier_cta" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Connect" android:textColor="#041318" android:textSize="16sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/txtTvIpHelper" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="TV IP: Settings → Network → current network." android:textColor="#7FA1C4" android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/stepChooseScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:padding="18dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                <TextView android:id="@+id/txtConnectedTvInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_frost_info" android:padding="14dp" android:text="Connected: Google TV (192.168.0.184:5555)" android:textColor="#38BDF8" android:textSize="13sp" android:textStyle="bold" />
+                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:background="@drawable/bg_glacier_card" android:orientation="vertical" android:padding="14dp">
+                    <Spinner android:id="@+id/spinnerBrandPreset" android:layout_width="match_parent" android:layout_height="44dp" />
+                    <CheckBox android:id="@+id/chkCleanHomeWizard" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:checked="true" android:text="Lock Glass TV as default Clean Home" android:textColor="#F8FAFC" android:textSize="14sp" />
+                </LinearLayout>
+                <TextView android:id="@+id/txtDetectedCount" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_marginBottom="8dp" android:text="Detected ad &amp; bloat packages:" android:textColor="#CBD5E1" android:textSize="13sp" android:textStyle="bold" />
+                <LinearLayout android:id="@+id/packagesChecklistContainer" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glacier_card" android:orientation="vertical" android:padding="12dp" />
+                <TextView android:id="@+id/btnStartCleanWizard" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="16dp" android:layout_marginBottom="28dp" android:background="@drawable/bg_glacier_cta" android:clickable="true" android:focusable="true" android:gravity="center" android:text="✦ Clean Selected Packages" android:textColor="#041318" android:textSize="16sp" android:textStyle="bold" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/stepCleanScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="18dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glacier_card" android:orientation="vertical" android:padding="20dp">
+                <TextView android:id="@+id/txtCleaningStatus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Cleaning TV..." android:textColor="#38BDF8" android:textSize="18sp" android:textStyle="bold" />
+                <TextView android:id="@+id/cleaningLogText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:fontFamily="monospace" android:lineSpacingExtra="4dp" android:text="Initializing ADB session..." android:textColor="#CBD5E1" android:textSize="12sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <ScrollView android:id="@+id/stepHomeScroll" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="18dp" android:visibility="gone">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glacier_hero" android:gravity="center_horizontal" android:orientation="vertical" android:padding="24dp">
+                <ImageView android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/ic_launcher" />
+                <TextView android:id="@+id/txtDoneTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="Clean Home Ready!" android:textColor="#F8FAFC" android:textSize="24sp" android:textStyle="bold" />
+                <TextView android:id="@+id/txtDoneSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:gravity="center" android:lineSpacingExtra="4dp" android:text="Ads disabled and Glass TV set as Home." android:textColor="#CBD5E1" android:textSize="14sp" />
+                <TextView android:id="@+id/btnFinishWizard" android:layout_width="match_parent" android:layout_height="50dp" android:layout_marginTop="22dp" android:background="@drawable/bg_glacier_cta" android:clickable="true" android:focusable="true" android:gravity="center" android:text="Done" android:textColor="#041318" android:textSize="16sp" android:textStyle="bold" />
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:text="Crafted by antfinn-coder" android:textColor="#7FA1C4" android:textSize="11sp" />
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
+
+</LinearLayout>
