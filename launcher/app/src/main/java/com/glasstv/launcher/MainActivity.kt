@@ -35,7 +35,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
@@ -120,26 +119,6 @@ class MainActivity : AppCompatActivity() {
         30 * 60_000L,
         60 * 60_000L
     )
-
-    private val pickWallpaperLauncher = registerForActivityResult(
-        ActivityResultContracts.OpenDocument()
-    ) { uri: Uri? ->
-        if (uri != null) {
-            try {
-                contentResolver.takePersistableUriPermission(
-                    uri,
-                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-                )
-            } catch (_: Exception) {
-            }
-            prefs.edit()
-                .putString("custom_wallpaper_uri", uri.toString())
-                .putInt("wallpaper_index", -1)
-                .apply()
-            applySavedWallpaper(animate = true)
-            Toast.makeText(this, "Custom wallpaper applied", Toast.LENGTH_SHORT).show()
-        }
-    }
 
     private val clockRunnable = object : Runnable {
         override fun run() {
@@ -341,9 +320,48 @@ class MainActivity : AppCompatActivity() {
 
     private fun openCustomWallpaperPickerSafe() {
         try {
-            pickWallpaperLauncher.launch(arrayOf("image/*"))
+            val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+                addCategory(Intent.CATEGORY_OPENABLE)
+                type = "image/*"
+                addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            @Suppress("DEPRECATION")
+            startActivityForResult(intent, 1001)
         } catch (_: Exception) {
-            Toast.makeText(this, "No file picker available on this TV", Toast.LENGTH_SHORT).show()
+            try {
+                val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
+                    type = "image/*"
+                }
+                @Suppress("DEPRECATION")
+                startActivityForResult(intent, 1001)
+            } catch (_: Exception) {
+                Toast.makeText(this, "No file picker available on this TV", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        @Suppress("DEPRECATION")
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 1001 && resultCode == RESULT_OK) {
+            val uri = data?.data
+            if (uri != null) {
+                try {
+                    contentResolver.takePersistableUriPermission(
+                        uri,
+                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    )
+                } catch (_: Exception) {
+                }
+                prefs.edit()
+                    .putString("custom_wallpaper_uri", uri.toString())
+                    .putInt("wallpaper_index", -1)
+                    .apply()
+                applySavedWallpaper(animate = true)
+                Toast.makeText(this, "Custom wallpaper applied", Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -547,14 +565,14 @@ class MainActivity : AppCompatActivity() {
                     val pkg = ri.activityInfo?.packageName ?: continue
                     if (pkg == packageName || resultMap.containsKey(pkg)) continue
 
-                    val banner = try {
-    ri.activityInfo?.loadBanner(pm) ?: pm.getApplicationBanner(pkg)
-} catch (_: Exception) {
-    null
-}
+                    val label = try {
+                        ri.loadLabel(pm)?.toString()?.trim().takeUnless { it.isNullOrEmpty() } ?: pkg
+                    } catch (_: Exception) {
+                        pkg
+                    }
 
                     val banner = try {
-                        ri.activityInfo?.loadBanner(pm) ?: ri.loadBanner(pm)
+                        ri.activityInfo?.loadBanner(pm)
                     } catch (_: Exception) {
                         null
                     }
@@ -1082,4 +1100,3 @@ class MainActivity : AppCompatActivity() {
         override fun getItemCount(): Int = items.size
     }
 }
-    
