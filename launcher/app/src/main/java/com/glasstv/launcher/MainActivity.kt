@@ -547,11 +547,11 @@ class MainActivity : AppCompatActivity() {
                     val pkg = ri.activityInfo?.packageName ?: continue
                     if (pkg == packageName || resultMap.containsKey(pkg)) continue
 
-                    val label = try {
-                        ri.loadLabel(pm)?.toString()?.trim().takeUnless { it.isNullOrEmpty() } ?: pkg
-                    } catch (_: Exception) {
-                        pkg
-                    }
+                    val banner = try {
+    ri.activityInfo?.loadBanner(pm) ?: pm.getApplicationBanner(pkg)
+} catch (_: Exception) {
+    null
+}
 
                     val banner = try {
                         ri.activityInfo?.loadBanner(pm) ?: ri.loadBanner(pm)
